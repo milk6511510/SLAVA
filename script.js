@@ -101,7 +101,7 @@ function refreshProductPricing() {
   if (roundCardPrice) roundCardPrice.textContent = roundPrice;
   if (startingPrice) startingPrice.textContent = money(Math.min(products.long.price, products.round.price));
   const faqPrice = $("#faq .faq-row p");
-  if (faqPrice) faqPrice.textContent = state.language === "en" ? `Current planning prices: LONG ${longPrice} and ROUND ${roundPrice}. Final pricing will be recalculated after material, acoustic, packaging, and fulfilment tests.` : `目前網站採用測試售價：LONG ${longPrice}、ROUND ${roundPrice}。正式募資前會依材料、聲學測試、包裝與物流重新核算。`;
+  if (faqPrice) faqPrice.textContent = state.language === "en" ? `Current reference prices: LONG ${longPrice} and ROUND ${roundPrice}. Final pricing may change after material, acoustic, packaging, and fulfilment costs are confirmed.` : `目前參考價格：LONG ${longPrice}、ROUND ${roundPrice}。最終售價仍需依材料、聲學測試、包裝與物流成本確認。`;
 }
 window.refreshPricingLanguage = refreshProductPricing;
 
@@ -140,11 +140,9 @@ function setupCart() {
   });
   $("#checkout-form").addEventListener("submit", (event) => {
     event.preventDefault();
-    $("#checkout-status").textContent = "訂單意願已收到，我們會在正式開放時聯絡你。";
-    showToast("謝謝你，訂單意願已送出");
-    state.cart = {};
-    updateCart();
-    window.setTimeout(() => { $("#checkout-modal").close(); setCartOpen(false); }, 1400);
+    $("#checkout-status").textContent = state.language === "en"
+      ? "Order requests are not connected yet, so your information has not been sent. Your bag is still saved."
+      : "訂單通知功能尚未連線，資料沒有送出；購物袋內容已保留。";
   });
 }
 
@@ -160,9 +158,9 @@ function setupAccount() {
   }));
   $("#account-form").addEventListener("submit", (event) => {
     event.preventDefault();
-    $("#account-status").textContent = "帳戶資料已保留，正式開放時會通知你。";
-    showToast("歡迎進入 SLAVA 空間");
-    window.setTimeout(() => modal.close(), 1300);
+    $("#account-status").textContent = state.language === "en"
+      ? "Member sign-in is not connected yet. No account data has been saved."
+      : "會員登入功能尚未連線，帳戶資料沒有儲存。";
   });
 }
 
